@@ -683,6 +683,11 @@ logger:
 ## 🤝 Contributing
 
 - 🚌 **A company is missing?** Open an issue with the company name and the portal address.
+- 📘 **Shared protocol notes.** How the WebComm and AppComm portals behave — the login flow, the
+  pages, the labels, the HTML shapes — is written down once in the
+  [`perdis-protocol`](https://github.com/seb5594/perdis-protocol) repository. It is vendored here
+  as a git submodule under [`perdis-protocol/`](perdis-protocol/); clone with
+  `git clone --recurse-submodules …` to get it, and it never lands in the HACS release.
 - 🧩 **A page is not understood?** Save it in the browser (*Save page as… → HTML only*), replace
   your name, personnel number and anything personal with dummy values and attach it to an issue.
   The parsers are tested against such pages in `.github/tests/fixtures/`.

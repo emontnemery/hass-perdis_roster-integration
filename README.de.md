@@ -654,6 +654,11 @@ logger:
 ## 🤝 Mitmachen
 
 - 🚌 **Ein Unternehmen fehlt?** Issue mit Name und Portal-Adresse öffnen.
+- 📘 **Gemeinsame Protokoll-Notizen.** Wie die WebComm- und AppComm-Portale sich verhalten — der
+  Anmeldeablauf, die Seiten, die Bezeichner, die HTML-Formen — steht einmal im Repository
+  [`perdis-protocol`](https://github.com/seb5594/perdis-protocol). Es ist hier als Git-Submodul
+  unter [`perdis-protocol/`](perdis-protocol/) eingebunden; mit `git clone --recurse-submodules …`
+  wird es mit ausgecheckt, und es landet nicht im HACS-Release.
 - 🧩 **Eine Seite wird nicht verstanden?** Im Browser speichern (*Seite speichern unter… → nur
   HTML*), Name, Personalnummer und alles Persönliche durch Platzhalter ersetzen und an ein Issue
   hängen. Die Parser werden mit solchen Seiten in `.github/tests/fixtures/` getestet.
