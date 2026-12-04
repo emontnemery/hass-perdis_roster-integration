@@ -661,7 +661,7 @@ logger:
   wird es mit ausgecheckt, und es landet nicht im HACS-Release.
 - 🧩 **Eine Seite wird nicht verstanden?** Im Browser speichern (*Seite speichern unter… → nur
   HTML*), Name, Personalnummer und alles Persönliche durch Platzhalter ersetzen und an ein Issue
-  hängen. Die Parser werden mit solchen Seiten in `.github/tests/fixtures/` getestet.
+  hängen. Die Parser werden mit solchen Seiten in `perdis-protocol/fixtures/` (siehe oben) getestet.
 - 🧪 Tests: `python -m unittest discover -s .github/tests` läuft ohne Home Assistant; die Tests in
   `.github/ha_tests/` laufen in einem echten Home-Assistant-Core gegen ein nachgebautes WebComm-Portal.
 
