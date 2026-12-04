@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026.12.03
+
+- 🧱 **One source of truth for the portal specs.** The HTML fixtures the parsers test against now
+  live only in the companion repository [`perdis-protocol`](https://github.com/seb5594/perdis-protocol),
+  vendored here as a git submodule under `perdis-protocol/`. The duplicated copy under
+  `.github/tests/fixtures/` is gone; both test suites read straight from the submodule. Clone with
+  `git clone --recurse-submodules …`, or run `git submodule update --init` in an existing clone.
+  CI jobs check the submodule out on every run. The submodule folder sits outside the component
+  folder, so it never lands in the HACS release zip.
+
 ## 2026.11.26.10
 
 - 🔒 The diagnostics download no longer contains the **partner of a duty swap** (a colleague's

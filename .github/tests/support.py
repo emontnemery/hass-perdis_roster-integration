@@ -14,7 +14,15 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[2]
 COMPONENT = next((ROOT / "custom_components").iterdir())
-FIXTURES = Path(__file__).resolve().parent / "fixtures"
+# Fixtures live in the shared perdis-protocol repository, vendored as a git submodule. Reading
+# them from there — instead of a duplicated copy — keeps a single source of truth.
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+FIXTURES = _REPO_ROOT / "perdis-protocol" / "fixtures"
+if not FIXTURES.is_dir() or not any(FIXTURES.glob("*.html")):
+    raise RuntimeError(
+        "perdis-protocol fixtures are missing. The repository embeds the perdis-protocol spec as a "
+        "git submodule under perdis-protocol/. Clone with `git clone --recurse-submodules …`, "
+        "or run `git submodule update --init` in an existing clone.")
 PACKAGE = "perdis_without_home_assistant"
 ZONE = ZoneInfo("Europe/Berlin")
 

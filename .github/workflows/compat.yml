@@ -30,6 +30,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          submodules: true
       - uses: actions/checkout@v7
         with:
           repository: seb5594/hass-workflows
@@ -57,6 +58,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          submodules: true
       - uses: actions/checkout@v7
         with:
           repository: seb5594/hass-workflows
@@ -78,6 +80,9 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          submodules: true
+
       - uses: actions/checkout@v7
         with:
           repository: seb5594/hass-workflows

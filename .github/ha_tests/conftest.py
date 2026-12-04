@@ -14,7 +14,13 @@ from aiohttp import web
 from homeassistant.setup import async_setup_component
 import pytest
 
-FIXTURES = Path(__file__).resolve().parents[1] / "tests" / "fixtures"
+# See .github/tests/support.py: fixtures come from the vendored perdis-protocol submodule.
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+FIXTURES = _REPO_ROOT / "perdis-protocol" / "fixtures"
+if not FIXTURES.is_dir() or not any(FIXTURES.glob("*.html")):
+    raise RuntimeError(
+        "perdis-protocol fixtures are missing. Clone the repository with "
+        "`git clone --recurse-submodules …` or run `git submodule update --init`.")
 USERNAME, PASSWORD = "4711", "secret"
 SESSION_COOKIE = "WebComm-SID"
 USER_FIELD = "ctl00$cntMainBody$lgnView$lgnLogin$UserName"

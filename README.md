@@ -690,7 +690,7 @@ logger:
   `git clone --recurse-submodules …` to get it, and it never lands in the HACS release.
 - 🧩 **A page is not understood?** Save it in the browser (*Save page as… → HTML only*), replace
   your name, personnel number and anything personal with dummy values and attach it to an issue.
-  The parsers are tested against such pages in `.github/tests/fixtures/`.
+  The parsers are tested against such pages in `perdis-protocol/fixtures/` (see above).
 - 🧪 Tests: `python -m unittest discover -s .github/tests` runs without Home Assistant; the tests in
   `.github/ha_tests/` run inside a real Home Assistant core against a fake WebComm portal.
 
