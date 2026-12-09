@@ -486,16 +486,19 @@ async def test_the_change_action_receives_the_notification_text(hass, fake_webco
 
 
 async def test_an_invalid_device_action_is_logged_and_not_run(hass, fake_webcomm, caplog):
-    """A device action is checked by its platform before it runs; one for a missing device is skipped."""
+    """A device action is checked by its platform before anything runs; an invalid one skips the whole action."""
     from custom_components.perdis_roster.models import ChangeKind, ScheduleChange
 
     await add_account(hass, fake_webcomm)
     await hass.async_block_till_done()
     entry = entry_of(hass)
+    # The sun integration has no device actions, which every supported core refuses; the service
+    # step in front of it would run if only the schema were checked.
     hass.config_entries.async_update_entry(entry, options={**entry.options, "notify_action": [
-        {"device_id": "missing", "domain": "light", "entity_id": "light.desk", "type": "turn_on"}]})
+        {"service": "test.capture"},
+        {"device_id": "missing", "domain": "sun", "type": "turn_on"}]})
     await hass.async_block_till_done()
-    calls = async_mock_service(hass, "light", "turn_on")
+    calls = async_mock_service(hass, "test", "capture")
 
     coordinator = hass.data[DOMAIN][entry.entry_id]
     duty = coordinator.insights.duties[0]
